@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q1",
+    "passage": "P3",
+    "question": "In orders RIGHT JOIN customers, which table keeps all of its rows?",
+    "options": {
+      "A": "orders only",
+      "B": "customers only",
+      "C": "both tables",
+      "D": "neither table"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q2",
+    "passage": "P1",
+    "question": "Lina is in students but has no row in enrolments. What happens to her in students INNER JOIN enrolments on student id?",
+    "options": {
+      "A": "She appears once, with NULL as her course",
+      "B": "She appears once for every course",
+      "C": "The query gives an error",
+      "D": "She does not appear in the result"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "q3",
+    "passage": "P2",
+    "question": "Lina is in students but has no row in enrolments. What does students LEFT JOIN enrolments on student id show for her?",
+    "options": {
+      "A": "One row, with NULL as her course",
+      "B": "No row, because she has no match",
+      "C": "One row, with 0 as her course",
+      "D": "One row for every course"
+    },
+    "answer": "A"
+  },
+  {
+    "id": "q4",
+    "passage": "P4",
+    "question": "Aisha has one row in students and three matching rows in enrolments. How many rows does she get in students INNER JOIN enrolments on student id?",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "C"
+  }
+]
