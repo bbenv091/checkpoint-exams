@@ -118,5 +118,41 @@
       "D": "Only rows that match in both tables"
     },
     "answer": "D"
+  },
+  {
+    "id": "q11",
+    "passage": "P2",
+    "question": "customers has 5 rows and only 2 of them have orders, each with one order. How many rows does customers LEFT JOIN orders on customer id return?",
+    "options": {
+      "A": "2",
+      "B": "5",
+      "C": "7",
+      "D": "0"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q12",
+    "passage": "P3",
+    "question": "In students RIGHT JOIN enrolments, a row has no match. Which columns are NULL in that row?",
+    "options": {
+      "A": "The enrolments columns",
+      "B": "Both tables' columns",
+      "C": "No columns, because the row is removed",
+      "D": "The students columns"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "q13",
+    "passage": "P3",
+    "question": "enrolments has 3 rows and none has a matching student id in students. How many rows does students RIGHT JOIN enrolments on student id return?",
+    "options": {
+      "A": "0",
+      "B": "3",
+      "C": "6",
+      "D": "1"
+    },
+    "answer": "B"
   }
 ]
