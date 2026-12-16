@@ -1,0 +1,8 @@
+body { font: 18px/1.5 system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1c2330; }
+main { max-width: 640px; margin: 0 auto; padding: 32px 20px; }
+h1 { font-size: 1.4rem; }
+button { display: block; width: 100%; margin: 10px 0; padding: 14px; font: inherit; text-align: left;
+  background: #fff; color: inherit; border: 1px solid #8a94a6; border-radius: 8px; cursor: pointer; }
+button:disabled { cursor: default; opacity: .7; }
+#next { background: #1f4fbf; color: #fff; text-align: center; }
+button[hidden] { display: none; }
