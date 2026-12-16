@@ -40,9 +40,9 @@ Each topic file is a list of these. Run `python3 check.py` to check them all.
 ## Week 1, 16-20 December: 10 questions on a basic page (9 h)
 
 - [ ] 1. **Before figure** (1 h): check 20 questions from an old database mock by hand. Done when the number wrong or unclear is written in `results/before.md`.
-- [ ] 2. **Set up Claude Code** (1 h): install, sign in, start it inside `checkpoint-exams`, permission prompts on. Done when it can list your files and you approved each command yourself.
-- [ ] 3. **Solver agent** (3 h): the blind solve you did by hand, run inside the project from a folder with no answers. Done when it answers `joins` 4 of 4.
-- [ ] 4. **10 joins questions** (1 h): add six more, check each from the passages. Done when `check.py` and the solver both pass 10 of 10.
+- [x] 2. **Set up Claude Code** (1 h): install, sign in, start it inside `checkpoint-exams`, permission prompts on. Done when it can list your files and you approved each command yourself.
+- [x] 3. **Solver agent** (3 h): the blind solve you did by hand, run inside the project from a folder with no answers. Done when it answers `joins` 4 of 4.
+- [x] 4. **10 joins questions** (1 h): add six more, check each from the passages. Done when `check.py` and the solver both pass 10 of 10.
 - [ ] 5. **Basic quiz page** (3 h): one question at a time, answer button, shows right or wrong. Done when it runs in your browser from the repo folder.
 
 ## Week 2, 21-27 December: live with 20 questions (12 h)
