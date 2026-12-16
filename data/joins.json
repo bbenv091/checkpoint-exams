@@ -46,5 +46,77 @@
       "D": "4"
     },
     "answer": "C"
+  },
+  {
+    "id": "q5",
+    "passage": "P1",
+    "question": "An order has customer id 7, but no customer has id 7. What happens to that order in orders INNER JOIN customers on customer id?",
+    "options": {
+      "A": "It appears once, with NULL as the customer name",
+      "B": "It does not appear in the result",
+      "C": "The query gives an error",
+      "D": "It appears twice"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q6",
+    "passage": "P2",
+    "question": "Sam is in customers but has no orders. In customers LEFT JOIN orders on customer id, what is in Sam's order columns?",
+    "options": {
+      "A": "Sam's row is removed, so there are no order columns",
+      "B": "0 in every order column",
+      "C": "NULL in every order column",
+      "D": "The values from another customer's order"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "q7",
+    "passage": "P3",
+    "question": "An enrolment has student id 9, but no student has id 9. In students RIGHT JOIN enrolments on student id, what is the name in that row?",
+    "options": {
+      "A": "The row is left out, so there is no name",
+      "B": "NULL",
+      "C": "The name of the first student",
+      "D": "The query gives an error"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q8",
+    "passage": "P2",
+    "question": "In customers LEFT JOIN orders, which table keeps all of its rows?",
+    "options": {
+      "A": "orders only",
+      "B": "both tables",
+      "C": "neither table",
+      "D": "customers only"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "q9",
+    "passage": "P4",
+    "question": "Omar has one row in students and two matching rows in enrolments. How many rows does he get in students INNER JOIN enrolments on student id?",
+    "options": {
+      "A": "2",
+      "B": "1",
+      "C": "0",
+      "D": "3"
+    },
+    "answer": "A"
+  },
+  {
+    "id": "q10",
+    "passage": "P1",
+    "question": "Which rows does an INNER JOIN return?",
+    "options": {
+      "A": "Every row from both tables",
+      "B": "Every row from the left table",
+      "C": "Only rows that have no match",
+      "D": "Only rows that match in both tables"
+    },
+    "answer": "D"
   }
 ]
