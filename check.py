@@ -1,10 +1,8 @@
-"""Check every question in data/questions.json against sources/joins.md."""
+"""Check data/<topic>.json against sources/<topic>.md, for every topic or just one."""
 import json
 import re
 import sys
-
-SOURCE = "sources/joins.md"
-QUESTIONS = "data/questions.json"
+from pathlib import Path
 
 
 def check(q, passages):
@@ -18,7 +16,7 @@ def check(q, passages):
     if not q["question"].strip():
         problems.append("question is blank")
     if q["passage"] not in passages:
-        problems.append(f"passage {q['passage']} is not in {SOURCE}")
+        problems.append(f"passage {q['passage']} is not in the source")
     if set(options) != set("ABCD"):
         problems.append("options must be exactly A, B, C and D")
     if any(not text.strip() for text in options.values()):
@@ -30,12 +28,16 @@ def check(q, passages):
     return problems
 
 
-def main():
-    with open(SOURCE, encoding="utf-8") as f:
-        passages = set(re.findall(r"^\[(P\d+)\]", f.read(), re.MULTILINE))
-    with open(QUESTIONS, encoding="utf-8") as f:
-        questions = json.load(f)
+def check_topic(path):
+    """Print a result for each question in one file and return how many failed."""
+    print(f"\n{path.stem}")
+    source = Path("sources") / f"{path.stem}.md"
+    if not path.exists() or not source.exists():
+        print(f"FAIL needs both {path} and {source}")
+        return 1
 
+    passages = set(re.findall(r"^\[(P\d+)\]", source.read_text(encoding="utf-8"), re.MULTILINE))
+    questions = json.loads(path.read_text(encoding="utf-8"))
     failed, seen = 0, set()
     for q in questions:
         problems = check(q, passages)
@@ -44,10 +46,13 @@ def main():
         seen.add(q.get("id"))
         failed += bool(problems)
         print(f"{'FAIL' if problems else 'PASS'} {q.get('id')} {'; '.join(problems)}".rstrip())
-
-    print(f"\n{len(questions) - failed} of {len(questions)} passed")
-    sys.exit(1 if failed else 0)
+    print(f"{len(questions) - failed} of {len(questions)} passed")
+    return failed
 
 
 if __name__ == "__main__":
-    main()
+    names = sys.argv[1:]
+    paths = [Path("data") / f"{n}.json" for n in names] or sorted(Path("data").glob("*.json"))
+    if not paths:
+        sys.exit("No question files found in data/")
+    sys.exit(1 if sum([check_topic(p) for p in paths]) else 0)
