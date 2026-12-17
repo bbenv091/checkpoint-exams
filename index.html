@@ -3,23 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Checkpoint: practice questions for database exams, each one checked against the study notes.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#dde4eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)">
   <title>Checkpoint</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231b2a41'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <header>
-      <span class="brand">Checkpoint</span>
-      <span class="topic">SQL joins</span>
+  <main class="sheet">
+    <header class="masthead">
+      <p class="brand">Checkpoint</p>
+      <p id="paper-name" class="paper-name"></p>
+      <button id="home" class="link" hidden>All topics</button>
     </header>
-    <div class="card">
-      <p id="progress"></p>
-      <div class="bar"><div id="bar-fill"></div></div>
-      <h1 id="question">Loading...</h1>
-      <div id="options"></div>
-      <p id="feedback" role="status"></p>
-      <button id="next" hidden>Next question</button>
+
+    <!-- 1. Cover: choose a topic -->
+    <section id="cover">
+      <h1 class="cover-title">Practice questions for database exams</h1>
+      <p id="lead" class="lead">Every question is checked against the study notes before it appears here. Pick a topic to start.</p>
+      <div id="papers" class="papers"></div>
+    </section>
+
+    <!-- 2. One question at a time -->
+    <div id="status" class="status" hidden>
+      <ol id="tracker" class="tracker" aria-label="Your answers so far"></ol>
+      <span id="count" class="count"></span>
     </div>
+
+    <section id="quiz" hidden>
+      <div class="qhead">
+        <span id="qnum" class="qnum"></span>
+        <h2 id="question"></h2>
+      </div>
+      <div id="options" class="options" role="group" aria-labelledby="question"></div>
+      <p id="feedback" class="note" role="status"></p>
+      <button id="next" class="primary" hidden>Next question</button>
+      <p class="hint">Press A to D to answer, then Return for the next question.</p>
+    </section>
+
+    <!-- 3. Results -->
+    <section id="results" hidden>
+      <div class="summary">
+        <p id="score" class="score"></p>
+        <div>
+          <p id="verdict" class="verdict"></p>
+          <p class="tally"><span id="right-count" class="good"></span><span id="wrong-count" class="bad"></span></p>
+        </div>
+      </div>
+      <ol id="missed" class="missed"></ol>
+      <div class="actions">
+        <button id="retry" class="primary"></button>
+        <button id="restart" class="secondary">Start this topic again</button>
+      </div>
+    </section>
+
+    <footer class="foot">Questions are drafted with AI, then checked against the study notes. Your scores stay in this browser.</footer>
   </main>
   <script src="quiz.js"></script>
 </body>

@@ -1,15 +1,41 @@
-/* Colours used across the page. Change them here to restyle everything. */
+/* Checkpoint looks like a marked exam answer sheet.
+   Navy ink is you. Green means correct, red means wrong, everywhere. */
 :root {
-  --bg: #eef1f6;
-  --card: #ffffff;
-  --text: #1c2330;
-  --muted: #5b6475;
-  --line: #d5dae3;
-  --accent: #3b5bdb;
-  --good: #2f9e44;
-  --good-bg: #ebfbee;
-  --bad: #e03131;
-  --bad-bg: #fff5f5;
+  --desk: #dde4eb;     /* behind the sheet */
+  --paper: #fbfcfd;    /* the sheet */
+  --ink: #1b2a41;      /* text and buttons */
+  --pencil: #5a6778;   /* quieter text */
+  --rule: #d3dce5;     /* answer sheet lines */
+  --good: #1f7a3a;     /* correct */
+  --good-tint: #e8f5ec;
+  --bad: #c8102e;      /* wrong */
+  --bad-tint: #fcecee;
+  --margin: rgba(200, 16, 46, .28);
+  --hand: "Caveat", "Bradley Hand", cursive;
+
+  /* Spacing scale: use only these */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --radius: 8px;
+  --hover: #f1f4f8;
+  --on-solid: #fff;
+}
+
+/* Dark mode: midnight, same meaning for every colour */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #0f141b;
+    --paper: #171e28;
+    --ink: #e2e7ee;
+    --pencil: #9099a8;
+    --rule: #29323f;
+    --good: #4fbf8b;
+    --good-tint: rgba(79, 191, 139, .12);
+    --bad: #ec7064;
+    --bad-tint: rgba(236, 112, 100, .12);
+    --margin: rgba(236, 112, 100, .2);
+    --hover: #1f2733;
+    --on-solid: #0f141b;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -17,92 +43,229 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font: 17px/1.5 system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--desk);
+  color: var(--ink);
+  font: 18px/1.55 "Atkinson Hyperlegible", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-main { max-width: 620px; margin: 0 auto; padding: 32px 16px; }
+/* The sheet, with a red margin line like exam paper */
+.sheet {
+  position: relative;
+  max-width: 680px;
+  margin: var(--s7) auto;
+  padding: var(--s6) 40px var(--s6) 88px;
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(27, 42, 65, .1), 0 16px 40px -16px rgba(27, 42, 65, .3);
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 64px;
+  border-left: 1.5px solid var(--margin);
+}
 
-header {
+.masthead {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
+  align-items: baseline;
+  gap: var(--s4);
+  flex-wrap: wrap;
+  padding-bottom: var(--s3);
+  border-bottom: 2px solid var(--ink);
 }
-.brand { font-weight: 700; font-size: 1.2rem; color: var(--accent); }
-.topic {
-  font-size: .85rem;
-  color: var(--muted);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 4px 12px;
+.brand { margin: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; }
+.paper-name { flex: 1; margin: 0; color: var(--pencil); font-weight: 700; }
+.link {
+  padding: var(--s1) 0;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
+.link:hover { text-decoration-color: currentColor; }
 
-.card {
-  background: var(--card);
-  border-radius: 16px;
-  padding: 28px 24px;
-  box-shadow: 0 4px 20px rgba(28, 35, 48, .08);
-}
-
-#progress { margin: 0 0 8px; font-size: .85rem; color: var(--muted); font-weight: 600; }
-
-.bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
-#bar-fill { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
-
-h1 { font-size: 1.3rem; line-height: 1.4; margin: 24px 0 20px; }
-
-button {
+/* Cover: choose a topic, like the front page of an exam paper */
+.cover-title { margin: var(--s6) 0 var(--s3); font-size: 2rem; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; max-width: 18ch; }
+.lead { margin: 0 0 var(--s6); color: var(--pencil); max-width: 52ch; }
+.paper {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--s4);
   width: 100%;
-  margin: 10px 0;
-  padding: 14px 16px;
+  padding: var(--s4) var(--s3);
   font: inherit;
-  text-align: left;
   color: inherit;
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
   cursor: pointer;
-  transition: border-color .15s, background .15s;
+  transition: background .15s;
 }
-button:hover:not(:disabled) { border-color: var(--accent); background: #f4f6ff; }
-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-button:disabled { cursor: default; }
+.paper:first-child { border-top: 1px solid var(--rule); }
+.paper:hover:not(:disabled) { background: var(--hover); }
+.paper:hover:not(:disabled) .bubble { background: var(--ink); color: var(--paper); }
+.paper:disabled { cursor: default; color: var(--pencil); }
+.paper .bubble { width: 44px; height: 44px; font-size: .95rem; }
+.paper-info { display: flex; flex-direction: column; }
+.paper-title { font-size: 1.15rem; font-weight: 700; }
+.paper-meta { font-size: .9rem; color: var(--pencil); }
 
-.letter {
+
+/* Progress: one bubble per question, plus "3 of 10" */
+.status:not([hidden]) { display: flex; }
+.status { align-items: center; gap: var(--s4); margin: var(--s4) 0 var(--s6); }
+.tracker { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; list-style: none; margin: 0; padding: 0; }
+.tracker li { width: 12px; height: 12px; border: 1.5px solid var(--rule); border-radius: 50%; transition: background .2s, border-color .2s; }
+.tracker .now { border-color: var(--ink); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
+.tracker .right { background: var(--good); border-color: var(--good); }
+.tracker .wrong { background: var(--bad); border-color: var(--bad); }
+.count { flex: none; font-size: .85rem; font-weight: 700; color: var(--pencil); font-variant-numeric: tabular-nums; }
+
+/* Question, with its number in the margin */
+.qhead { position: relative; }
+.qnum {
+  position: absolute;
+  left: -80px;
+  width: 44px;
+  top: .15em;
+  text-align: right;
+  font-weight: 700;
+  color: var(--pencil);
+}
+h2 { margin: 0 0 var(--s5); font-size: 1.3rem; line-height: 1.4; text-wrap: pretty; }
+
+/* Answer rows: a bubble to fill in, the answer, space for the mark */
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--s3) var(--s3);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  transition: background .15s;
+}
+.option:first-child { border-top: 1px solid var(--rule); }
+.option:hover:not(:disabled) { background: var(--hover); }
+.option:active:not(:disabled) .bubble { transform: scale(.92); }
+.option:disabled { cursor: default; }
+.option:disabled:not(.correct):not(.wrong) .text { color: var(--pencil); }
+
+.bubble {
   flex: none;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--bg);
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font-size: .85rem;
   font-weight: 700;
-  font-size: .9rem;
+  transition: background .15s, color .15s, border-color .15s, transform .1s;
+}
+.text { flex: 1; }
+
+/* After answering: the right row goes green, a wrong pick goes red */
+.option.correct { background: var(--good-tint); }
+.option.correct .bubble { border-color: var(--good); color: var(--good); }
+.option.correct.picked .bubble { background: var(--good); color: var(--on-solid); }
+.option.wrong { background: var(--bad-tint); }
+.option.wrong .bubble { background: var(--bad); border-color: var(--bad); color: var(--on-solid); }
+
+.mark { flex: none; width: 32px; font: 600 2.1rem/1 var(--hand); text-align: center; }
+.correct .mark { color: var(--good); }
+.wrong .mark { color: var(--bad); }
+.mark:not(:empty) { animation: mark-in .25s ease-out; }
+@keyframes mark-in { from { opacity: 0; transform: scale(1.6) rotate(-12deg); } }
+
+/* The marker's handwritten note */
+.note {
+  margin: var(--s4) 0 0;
+  min-height: 1.6em;
+  font: 600 1.6rem/1.2 var(--hand);
+  transform: rotate(-1deg);
+  transform-origin: left;
+}
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+/* Buttons */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.option:focus-visible { outline-offset: -3px; }
+.primary, .secondary {
+  min-height: 48px;
+  margin-top: var(--s5);
+  padding: var(--s3) var(--s5);
+  font: inherit;
+  font-weight: 700;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background .15s;
+}
+.primary { color: var(--on-solid); background: var(--ink); border: 2px solid var(--ink); }
+.primary:hover { opacity: .9; }
+.secondary { color: var(--ink); background: transparent; border: 2px solid var(--ink); }
+.secondary:hover { background: var(--hover); }
+[hidden] { display: none !important; }
+
+.hint { margin: var(--s5) 0 0; font-size: .8rem; color: var(--pencil); }
+@media (hover: none) { .hint { display: none; } }
+
+/* Results */
+.summary { display: flex; align-items: center; gap: var(--s5); flex-wrap: wrap; }
+.score {
+  margin: 0;
+  padding: var(--s2) var(--s5) var(--s1);
+  font: 600 4rem/1 var(--hand);
+  color: var(--ink);
+  border: 3px solid currentColor;
+  border-radius: 50% 46% 52% 48%;
+  transform: rotate(-4deg);
+}
+.verdict { margin: 0; font-size: 1.2rem; font-weight: 700; }
+.tally { display: flex; gap: var(--s4); margin: var(--s1) 0 0; font-weight: 700; font-size: .95rem; }
+
+.missed { margin: var(--s5) 0 0; padding: 0 0 0 1.4em; border-top: 1px solid var(--rule); }
+.missed li { padding: var(--s4) 0; border-bottom: 1px solid var(--rule); }
+.missed li::marker { color: var(--pencil); font-weight: 700; }
+.missed p { margin: 0; }
+.missed .missed-q { margin-bottom: var(--s2); font-weight: 700; }
+.yours { color: var(--pencil); text-decoration: line-through; text-decoration-color: var(--bad); }
+.yours::after { content: "✗"; display: inline-block; margin-left: 6px; font: 600 1.4rem/1 var(--hand); color: var(--bad); }
+.answer { color: var(--good); font-weight: 700; }
+.answer::after { content: "✓"; display: inline-block; margin-left: 6px; font: 600 1.4rem/1 var(--hand); }
+.missed .where { margin-top: var(--s1); font-size: .85rem; color: var(--pencil); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+.actions button { margin-top: 0; }
+
+.foot { margin-top: var(--s7); padding-top: var(--s4); border-top: 1px solid var(--rule); font-size: .8rem; color: var(--pencil); }
+
+/* Phones: drop the margin column, make buttons full width */
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .sheet { margin: 0; padding: var(--s5) 18px var(--s6); border-radius: 0; min-height: 100vh; box-shadow: none; }
+  .sheet::before { display: none; }
+  .cover-title { font-size: 1.6rem; margin-top: var(--s5); }
+  .qnum { position: static; display: block; width: auto; text-align: left; margin-bottom: var(--s1); }
+  .option { padding: var(--s3) var(--s1); }
+  #next, .actions button { width: 100%; }
 }
 
-button.correct { border-color: var(--good); background: var(--good-bg); }
-button.correct .letter { background: var(--good); color: #fff; }
-button.wrong { border-color: var(--bad); background: var(--bad-bg); }
-button.wrong .letter { background: var(--bad); color: #fff; }
-
-#feedback { margin: 16px 0 0; font-weight: 600; }
-#feedback:empty { display: none; }
-#feedback.good { color: var(--good); }
-#feedback.bad { color: var(--bad); }
-
-#next {
-  justify-content: center;
-  margin-top: 16px;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  font-weight: 600;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-#next:hover { background: #2f4ac0; }
-button[hidden] { display: none; }
