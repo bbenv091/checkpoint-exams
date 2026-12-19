@@ -89,4 +89,8 @@ Newest first. One line per session.
 
 | Date | Done and checked | Next step |
 | --- | --- | --- |
+| 19 Dec | Live on GitHub Pages, works on phone | Step 12 |
+| 17 Dec | Quiz page finished: cover, results, retry, dark mode, 2 topics | Step 10 |
+| 17 Dec | nulls topic, 10 questions, solver 10 of 10 | Step 9 |
+| 16 Dec | Claude Code set up, solver 10 of 10 on joins | Step 5 |
 | 15 Dec | Format checker works, 4 of 4 solved blind | Step 1 |
