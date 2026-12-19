@@ -51,7 +51,7 @@ Each topic file is a list of these. Run `python3 check.py` to check them all.
 - [x] 7. **`compare.py`** (2 h): lists every question where the solver disagrees with the key. Done when it catches a wrong answer you plant.
 - [x] 8. **Second topic** (3 h): your notes, 10 questions, solved blind. Done when 20 questions pass in total.
 - [x] 9. **Finish the page** (3 h): score, missed topics, works on a phone.
-- [ ] 10. **Publish** (1 h): check the repo holds nothing private, make it public, turn on GitHub Pages. Done when the link works on your phone.
+- [x] 10. **Publish** (1 h): check the repo holds nothing private, make it public, turn on GitHub Pages. Done when the link works on your phone.
 - [ ] 11. **Daily Desk: weekly deadline check** (1 h), outside this repo.
 
 **Gate:** if step 10 is not done by 27 December, stop and make Daily Desk the portfolio project instead.
