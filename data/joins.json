@@ -154,5 +154,29 @@
       "D": "1"
     },
     "answer": "B"
+  },
+  {
+    "id": "q14",
+    "passage": "P2",
+    "question": "Mia is in members and has one matching row in loans. What do the loans columns show for her in members LEFT JOIN loans on member id?",
+    "options": {
+      "A": "NULL, because the loans columns are always NULL in a LEFT JOIN",
+      "B": "The data from her matching loans row",
+      "C": "0 in every loans column",
+      "D": "Nothing, because her row is removed"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q15",
+    "passage": "P1",
+    "question": "classes has 4 rows and rooms has 5 rows. Exactly 3 classes each match one room. How many rows does classes INNER JOIN rooms on room id return?",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "9"
+    },
+    "answer": "A"
   }
 ]

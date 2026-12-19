@@ -1,0 +1,38 @@
+[
+  {
+    "id": "d1",
+    "passage": "P2",
+    "question": "Mia is in members and has one matching row in loans. What do the loans columns show for her in members LEFT JOIN loans on member id?",
+    "options": {
+      "A": "NULL, because the loans columns are always NULL in a LEFT JOIN",
+      "B": "The data from her matching loans row",
+      "C": "0 in every loans column",
+      "D": "Nothing, because her row is removed"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "d2",
+    "passage": "P4",
+    "question": "Ravi has one row in staff and two matching rows in shifts. In staff INNER JOIN shifts on staff id, what does the result show for him?",
+    "options": {
+      "A": "One row that holds only the first shift",
+      "B": "One row with both shifts combined in one column",
+      "C": "Two rows, one for each matching shift",
+      "D": "Two rows, but only one has his staff data"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "d3",
+    "passage": "P1",
+    "question": "classes has 4 rows and rooms has 5 rows. Exactly 3 classes each match one room. How many rows does classes INNER JOIN rooms on room id return?",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "9"
+    },
+    "answer": "A"
+  }
+]
