@@ -1,0 +1,82 @@
+[
+  {
+    "id": "d1",
+    "passage": "P1",
+    "question": "A staff table has 6 rows. The city is 'Oslo' in 3 rows, 'Rome' in 2 rows and NULL in 1 row. How many rows does WHERE city <> 'Oslo' return?",
+    "options": { "A": "3", "B": "1", "C": "2", "D": "0" },
+    "answer": "C"
+  },
+  {
+    "id": "d2",
+    "passage": "P3",
+    "question": "The column delay holds the values NULL, 7, 3, NULL and 9. What does MIN(delay) return?",
+    "options": { "A": "3", "B": "NULL", "C": "0", "D": "7" },
+    "answer": "A"
+  },
+  {
+    "id": "d3",
+    "passage": "P2",
+    "question": "A table has 4 rows and the column rating is NULL in every row. What does COUNT(rating) return?",
+    "options": { "A": "NULL", "B": "4", "C": "1", "D": "0" },
+    "answer": "D"
+  },
+  {
+    "id": "d4",
+    "passage": "P2",
+    "question": "In a GROUP BY team query, one team has 4 rows and email is NULL in 1 of them. What does COUNT(email) return for that team?",
+    "options": { "A": "4", "B": "3", "C": "1", "D": "NULL" },
+    "answer": "B"
+  },
+  {
+    "id": "d5",
+    "passage": "P5",
+    "question": "An orders table has 10 rows and 4 of them have status 'cancelled' (none are NULL). The query is SELECT region, COUNT(*) FROM orders WHERE status <> 'cancelled' GROUP BY region. What do the counts add up to across all groups?",
+    "options": { "A": "10", "B": "4", "C": "6", "D": "0" },
+    "answer": "C"
+  },
+  {
+    "id": "d6",
+    "passage": "P5",
+    "question": "A GROUP BY query makes four groups with 1, 2, 3 and 5 rows. How many groups are left after HAVING COUNT(*) > 2?",
+    "options": { "A": "2", "B": "3", "C": "1", "D": "4" },
+    "answer": "A"
+  },
+  {
+    "id": "d7",
+    "passage": "P4",
+    "question": "Grouping by region gives a NULL group with 5 rows, 'North' with 2 rows and 'South' with 4 rows. Which groups does HAVING COUNT(*) > 3 keep?",
+    "options": {
+      "A": "South only",
+      "B": "The NULL group only",
+      "C": "North and South",
+      "D": "The NULL group and South"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "d8",
+    "passage": "P4",
+    "question": "A table has 9 rows. The dept is 'IT' in 5 rows, 'HR' in 1 row and NULL in 3 rows. SELECT dept, COUNT(*) FROM t GROUP BY dept is run. What count appears on the row where dept is NULL?",
+    "options": { "A": "1", "B": "3", "C": "0", "D": "9" },
+    "answer": "B"
+  },
+  {
+    "id": "d9",
+    "passage": "P1",
+    "question": "For one row, the WHERE condition evaluates to UNKNOWN. What happens to that row?",
+    "options": {
+      "A": "It is kept in the result",
+      "B": "It is kept, but its values show as NULL",
+      "C": "It is left out of the result",
+      "D": "The query stops with an error"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "d10",
+    "passage": "P2",
+    "question": "A table has 7 rows and phone is NULL in 2 of them. What does SELECT COUNT(*) FROM t WHERE phone IS NOT NULL return?",
+    "options": { "A": "5", "B": "7", "C": "2", "D": "0" },
+    "answer": "A"
+  }
+]

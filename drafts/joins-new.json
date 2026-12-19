@@ -1,0 +1,62 @@
+[
+  {
+    "id": "d1",
+    "passage": "P2",
+    "question": "Nia has one row in authors and four matching rows in books. How many rows does she get in authors LEFT JOIN books on author id?",
+    "options": {
+      "A": "1, with NULL in the books columns",
+      "B": "1, showing only her first book",
+      "C": "5",
+      "D": "4"
+    },
+    "answer": "D"
+  },
+  {
+    "id": "d2",
+    "passage": "P3",
+    "question": "A driver is in drivers but has no row in trips. What happens to that driver in drivers RIGHT JOIN trips on driver id?",
+    "options": {
+      "A": "The driver does not appear in the result",
+      "B": "The driver appears once, with NULL in the trips columns",
+      "C": "The driver appears once, with 0 in the trips columns",
+      "D": "The query gives an error"
+    },
+    "answer": "A"
+  },
+  {
+    "id": "d3",
+    "passage": "P2",
+    "question": "A ticket has agent id 12, but no agent has id 12. What happens to that ticket in agents LEFT JOIN tickets on agent id?",
+    "options": {
+      "A": "It appears once, with NULL as the agent name",
+      "B": "It does not appear in the result",
+      "C": "It appears twice",
+      "D": "The query gives an error"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "d4",
+    "passage": "P2",
+    "question": "A report must list every product, including products that have never been sold. Which query does this?",
+    "options": {
+      "A": "products INNER JOIN sales on product id",
+      "B": "sales LEFT JOIN products on product id",
+      "C": "products LEFT JOIN sales on product id",
+      "D": "products RIGHT JOIN sales on product id"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "d5",
+    "passage": "P3",
+    "question": "bands LEFT JOIN gigs on band id keeps every row from bands. Which query also keeps every row from bands?",
+    "options": {
+      "A": "gigs RIGHT JOIN bands on band id",
+      "B": "gigs LEFT JOIN bands on band id",
+      "C": "bands RIGHT JOIN gigs on band id",
+      "D": "bands INNER JOIN gigs on band id"
+    },
+    "answer": "A"
+  }
+]
