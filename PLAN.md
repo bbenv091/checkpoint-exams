@@ -59,7 +59,7 @@ Each topic file is a list of these. Run `python3 check.py` to check them all.
 ## Week 3, 28 December - 3 January: results (13 h)
 
 - [x] 12. **Run SQL answers** (3 h): in a temporary in-memory SQLite database only. Fix the most common error it finds.
-- [ ] 13. **40-question test** (5 h): plant errors (list kept outside the repo), measure how many the pipeline catches, compare with a single chat.
+- [x] 13. **40-question test** (5 h): plant errors (list kept outside the repo), measure how many the pipeline catches, compare with a single chat.
 - [ ] 14. **One overall mock** (1 h) built to the exam guidelines.
 - [ ] 15. **Two classmates try it** (1 h): fix where they get stuck.
 - [ ] 16. **Internship Radar: weekly shortlist** (3 h), outside this repo.
